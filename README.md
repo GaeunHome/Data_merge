@@ -25,7 +25,7 @@ void merge(double A[], int Alen, double B[], int Blen, double C[]);
 
 ```c
 #include <stdio.h>
-#include <stdlib.h>
+#define MAXLEN 10
 
 void merge(double A[], int Alen, double B[], int Blen, double C[]) {
     int i = 0, j = 0, k = 0;
@@ -51,16 +51,11 @@ void merge(double A[], int Alen, double B[], int Blen, double C[]) {
 }
 
 int main() {
+    double A[MAXLEN], B[MAXLEN], C[2*MAXLEN];
     int lenA, lenB;
 
-    // 讀入兩組資料，陣列依讀入的長度配置
+    // 讀入兩組資料
     scanf("%d %d", &lenA, &lenB);
-    double *A = malloc(sizeof(double) * lenA);
-    double *B = malloc(sizeof(double) * lenB);
-    double *C = malloc(sizeof(double) * (lenA + lenB));
-    if (A == NULL || B == NULL || C == NULL) {
-        return 1;
-    }
     for (int i = 0; i < lenA; i++) {
         scanf("%lf", &A[i]);
     }
@@ -76,9 +71,6 @@ int main() {
         printf("%f\n", C[i]);
     }
 
-    free(A);
-    free(B);
-    free(C);
     return 0;
 }
 ```
@@ -148,7 +140,6 @@ int main() {
 
 ### `src/data_merge.c`
 
-- `main` 先讀入兩組資料的長度，再用 `malloc` 配置 A、B、C，筆數不受固定陣列大小限制。
 - 先把 A、B 依序複製到 C。
 - 再以兩層迴圈比較，遇到較大的數就往前交換，最後 C 由大到小排列。
 
