@@ -1,7 +1,7 @@
 #include<stdio.h>
-#include<stdlib.h>
+#define MAXLEN 10
 void merge(double A[], int Alen, double B[], int Blen, double C[]);
-void merge(double A[], int Alen, double B[], int Blen, double C[]) {
+void merge(double A[MAXLEN], int Alen, double B[MAXLEN], int Blen, double C[2*MAXLEN]) {
   for(int i=0; i<Alen; i++) {
     C[i] = A[i];
   }
@@ -23,14 +23,11 @@ void merge(double A[], int Alen, double B[], int Blen, double C[]) {
 }
 int main()
 {
+   double A[MAXLEN];
+   double B[MAXLEN];
+   double C[2*MAXLEN];
    int lenA, lenB;
    scanf("%d%d",&lenA,&lenB);
-   double *A = malloc(sizeof(double) * lenA);
-   double *B = malloc(sizeof(double) * lenB);
-   double *C = malloc(sizeof(double) * (lenA + lenB));
-   if(A == NULL || B == NULL || C == NULL) {
-      return 1;
-   }
    for(int i=0;i<lenA;i++) {
       scanf("%lf",&A[i]);
    }
@@ -41,8 +38,5 @@ int main()
    for(int i=0;i<lenA+lenB;i++) {
      printf("%f\n",C[i]);
    }
-   free(A);
-   free(B);
-   free(C);
    return 0;
 }
